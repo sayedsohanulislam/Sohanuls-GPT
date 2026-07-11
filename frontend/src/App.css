@@ -1,0 +1,644 @@
+/* App.css - Claude/ChatGPT-style Dashboard UI */
+
+.app-wrapper {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background-color: #1e1e1e; /* Warm dark theme */
+  color: #e3e3e3;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+/* LEFT SIDEBAR (Claude/ChatGPT style) */
+.sidebar {
+  width: 260px;
+  background-color: #171717;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none; /* Hide sidebar on mobile */
+  }
+}
+
+.new-chat-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #e3e3e3;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 1.5rem;
+}
+
+.new-chat-btn:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.history-section {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.history-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #8e8e8f;
+  padding-left: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+/* Interactive Session Items */
+.history-item-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 6px;
+  transition: all 0.2s;
+  group: hover;
+  padding-right: 0.25rem;
+}
+
+.history-item-container:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.history-item-container.active {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.history-item {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.5rem 0.6rem 0.75rem;
+  color: #c5c5c5;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+}
+
+.history-item-container:hover .history-item {
+  color: #ffffff;
+}
+
+.history-item-container.active .history-item {
+  color: #ffffff;
+}
+
+.delete-session-btn {
+  background: transparent;
+  border: none;
+  color: #8e8e8f;
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  opacity: 0; /* Hidden by default, shown on hover */
+}
+
+.history-item-container:hover .delete-session-btn {
+  opacity: 1;
+}
+
+.delete-session-btn:hover {
+  color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.sidebar-footer {
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.user-profile:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: white;
+  flex-shrink: 0;
+}
+
+.avatar.bot {
+  background: #19c37d; /* ChatGPT green */
+}
+
+.avatar.claude {
+  background: #d97706; /* Claude orange */
+}
+
+.user-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #e3e3e3;
+  flex: 1;
+}
+
+/* MAIN CHAT AREA */
+.main-chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #212121; /* ChatGPT main bg */
+  position: relative;
+}
+
+/* Main Area Header */
+.main-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: #212121;
+  z-index: 10;
+}
+
+.header-model {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e3e3e3;
+  cursor: pointer;
+  padding: 0.35rem 0.6rem;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.header-model:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Chat Messages Container */
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 120px; /* Space for fixed bottom input */
+}
+
+/* Message Wrapper */
+.message-row {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 1.75rem 1rem;
+  box-sizing: border-box;
+}
+
+.message-row.user {
+  background-color: #212121;
+}
+
+.message-row.assistant {
+  background-color: #212121;
+  border-top: 1px solid rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.015);
+}
+
+.message-inner {
+  width: 100%;
+  max-width: 768px; /* Standard ChatGPT/Claude content width */
+  display: flex;
+  gap: 1.25rem;
+  animation: messageFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes messageFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sender-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #c5c5c5;
+}
+
+.message-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #ececf1;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* Advanced Markdown formatting details */
+.message-text p {
+  margin: 0 0 0.75rem 0;
+}
+.message-text p:last-child {
+  margin-bottom: 0;
+}
+
+.message-text ul, .message-text ol {
+  margin: 0.5rem 0;
+  padding-left: 1.5rem;
+}
+
+.message-text li {
+  margin-bottom: 0.35rem;
+}
+
+.message-text strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Copied tooltip/alert styles */
+.copy-badge {
+  font-size: 0.72rem;
+  color: #10a37f;
+  margin-left: 0.5rem;
+  font-weight: normal;
+  text-transform: none;
+}
+
+/* ChatGPT/Claude-style Code Blocks with Copy button */
+.code-block-container {
+  margin: 0.75rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: #171717;
+}
+
+.code-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background-color: #2f2f2f;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: #c5c5c5;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.code-copy-btn {
+  background: transparent;
+  border: none;
+  color: #8e8e8f;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: color 0.2s;
+  font-size: 0.75rem;
+}
+
+.code-copy-btn:hover {
+  color: #ffffff;
+}
+
+.code-block-container pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #e5c07b; /* Warm coloring */
+}
+
+/* Inline Code styling */
+.message-text code.inline-code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  color: #fca5a5;
+  display: inline;
+}
+
+/* Collapsible ChatGPT-style thought block */
+.thought-card {
+  margin-top: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.02);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.thought-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  user-select: none;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  color: #8e8e8f;
+  border-bottom: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.thought-header:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+.thought-header.expanded {
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.thought-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.thought-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #a855f7;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.thought-body {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+.tool-run {
+  border-left: 2px solid #a855f7;
+  padding-left: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.tool-header {
+  font-weight: 600;
+  color: #a855f7;
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+.tool-io {
+  background-color: rgba(255, 255, 255, 0.02);
+  padding: 0.4rem;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  margin-bottom: 0.25rem;
+  word-break: break-all;
+}
+
+.tool-io span {
+  color: #8e8e8f;
+}
+
+/* FLOATING INPUT CONTAINER */
+.input-area-fixed {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, #212121 70%, rgba(33, 33, 33, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  z-index: 10;
+}
+
+.input-box-wrapper {
+  width: 100%;
+  max-width: 768px;
+  background-color: #2f2f2f; /* ChatGPT dark input bg */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  box-sizing: border-box;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-box-wrapper:focus-within {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.input-box-wrapper textarea {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ececf1;
+  font-family: var(--font-sans);
+  font-size: 0.97rem;
+  line-height: 1.5;
+  resize: none;
+  max-height: 200px;
+  padding: 0.4rem 0.5rem 0.4rem 0;
+  box-sizing: border-box;
+}
+
+.input-box-wrapper textarea::placeholder {
+  color: #8e8e8f;
+}
+
+.input-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.input-action-btn {
+  background: transparent;
+  border: none;
+  color: #8e8e8f;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.input-action-btn:hover:not(:disabled) {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.input-action-btn.send-active {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+.input-action-btn.send-active:hover {
+  background-color: #ececf1;
+  color: #000000;
+}
+
+.input-action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.disclaimer-text {
+  font-size: 0.72rem;
+  color: #8e8e8f;
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+/* Chat Welcome Screen */
+.welcome-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  max-width: 768px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.welcome-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--grad-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-glow);
+}
+
+.welcome-container h2 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  color: #ffffff;
+}
+
+.welcome-subtitle {
+  font-size: 1.15rem;
+  color: #c5c5c5;
+  margin: 0 0 2.5rem 0;
+}
+
+.welcome-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .welcome-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.welcome-card {
+  background-color: #2f2f2f;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.welcome-card:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.welcome-card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.welcome-card-desc {
+  font-size: 0.78rem;
+  color: #8e8e8f;
+}
