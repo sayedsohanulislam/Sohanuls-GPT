@@ -38,7 +38,7 @@ interface ChatSession {
   messages: Message[];
 }
 
-const BACKEND_URL = 'https://hip-walls-retire.loca.lt/api/chat';
+const BACKEND_URL = 'https://wild-cycles-wash.loca.lt/api/chat';
 
 // A modern pre-formatted code block with custom Copy button
 function CodeBlock({ language, code }: { language: string; code: string }) {
